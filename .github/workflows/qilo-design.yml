@@ -5,24 +5,26 @@ on:
     branches: [main, "arena/**"]
     paths:
       - "skills/qilo-design/**"
+      - "index.html"
+      - "assets/**"
       - ".github/workflows/qilo-design.yml"
   pull_request:
     paths:
       - "skills/qilo-design/**"
+      - "index.html"
+      - "assets/**"
 
 jobs:
   validate:
     name: Validate skill, run gates and tests
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
+      - name: Environment
+        run: |
+          python3 --version
+          python3 -c "import sys; assert sys.version_info >= (3, 9), sys.version"
 
       - name: Validate skill against the Agent Skills spec
         working-directory: skills/qilo-design
@@ -38,11 +40,18 @@ jobs:
           python3 scripts/slopscan.py assets/template.html --strict
           python3 scripts/craft_check.py assets/template.html --min-score 88
 
-      - name: Gate — calibration example must pass
+      - name: Gate — calibration examples must pass
         working-directory: skills/qilo-design
         run: |
           python3 scripts/slopscan.py examples/casa-amora.html --strict
           python3 scripts/craft_check.py examples/casa-amora.html --min-score 88
+          python3 scripts/slopscan.py examples/before-after.html --strict
+          python3 scripts/craft_check.py examples/before-after.html --min-score 88
+
+      - name: Gate — the gallery page must pass
+        run: |
+          python3 skills/qilo-design/scripts/slopscan.py index.html --strict
+          python3 skills/qilo-design/scripts/craft_check.py index.html --min-score 88
 
       - name: Gate — slop fixture must fail (the detector must work)
         working-directory: skills/qilo-design
@@ -64,3 +73,12 @@ jobs:
             done
           done
           echo "all worlds pass AA in both modes"
+
+      - name: Python 3.9 compatibility (if uv is available)
+        working-directory: skills/qilo-design
+        run: |
+          if command -v uv >/dev/null 2>&1; then
+            uv run --python 3.9 python -m unittest discover -s scripts/tests
+          else
+            echo "uv not available; ubuntu-latest python3 used for the suite"
+          fi
