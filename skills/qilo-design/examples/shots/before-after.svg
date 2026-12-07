@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="slop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E1E2E"/><stop offset="1" stop-color="#141420"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="badtext" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="60"/></filter>
+    <clipPath id="leftCard"><rect x="80" y="290" width="700" height="470" rx="16"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="900" fill="#111111"/>
+
+  <!-- masthead -->
+  <text x="80" y="72" font-family="'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="3" fill="#C6F24E">QILO &#183; CALIBRA&#199;&#195;O DE JULGAMENTO VISUAL</text>
+  <text x="80" y="128" font-family="Georgia, serif" font-size="42" letter-spacing="-1" fill="#F1EFEA">O mesmo brief, dois n&#237;veis de engenharia.</text>
+  <text x="80" y="164" font-family="'DejaVu Sans', sans-serif" font-size="15" fill="#A19E97">&#8220;landing page para o Atlas, app de finan&#231;as pessoais para freelancers brasileiros&#8221; &#8212; dez palavras, nenhuma dire&#231;&#227;o de arte.</text>
+  <line x1="80" y1="196" x2="1520" y2="196" stroke="#2E2E2E"/>
+
+  <!-- LEFT: generic -->
+  <text x="80" y="240" font-family="'DejaVu Sans Mono', monospace" font-size="11" letter-spacing="2" fill="#ED8C81">PADR&#195;O GEN&#201;RICO</text>
+  <text x="80" y="262" font-family="'DejaVu Sans Mono', monospace" font-size="11" fill="#6E6B65">rubrica 62/100</text>
+
+  <rect x="80" y="290" width="700" height="470" rx="16" fill="url(#slop)" stroke="#33334D"/>
+  <g clip-path="url(#leftCard)">
+    <circle cx="640" cy="360" r="120" fill="#7C3AED" opacity="0.55" filter="url(#blur)"/>
+  </g>
+
+  <rect x="110" y="322" width="92" height="28" rx="14" fill="url(#badge)"/>
+  <text x="128" y="341" font-family="'DejaVu Sans', sans-serif" font-size="12" fill="#FFFFFF">Novo</text>
+
+  <text x="430" y="404" font-family="'DejaVu Sans', sans-serif" font-size="34" font-weight="600" text-anchor="middle" fill="url(#badtext)">Controle suas finan&#231;as</text>
+  <text x="430" y="444" font-family="'DejaVu Sans', sans-serif" font-size="34" font-weight="600" text-anchor="middle" fill="url(#badtext)">com intelig&#234;ncia</text>
+  <text x="430" y="484" font-family="'DejaVu Sans', sans-serif" font-size="15" text-anchor="middle" fill="#8B8B9E">Transforme seu futuro com solu&#231;&#245;es</text>
+  <text x="430" y="506" font-family="'DejaVu Sans', sans-serif" font-size="15" text-anchor="middle" fill="#8B8B9E">inovadoras e tecnologia de ponta.</text>
+
+  <rect x="300" y="536" width="130" height="40" rx="8" fill="url(#btn)"/>
+  <text x="340" y="561" font-family="'DejaVu Sans', sans-serif" font-size="13" fill="#FFFFFF">Come&#231;ar</text>
+  <rect x="444" y="536" width="118" height="40" rx="8" fill="none" stroke="#4C4C6A"/>
+  <text x="466" y="561" font-family="'DejaVu Sans', sans-serif" font-size="13" fill="#C7C7DD">Saiba mais</text>
+
+  <!-- three equal feature cards: icons as filled squares (no emoji tofu) -->
+  <g>
+    <rect x="110" y="604" width="206" height="128" rx="10" fill="#1C1C2B" stroke="#3A3A52"/>
+    <rect x="200" y="622" width="26" height="26" rx="6" fill="#6366F1" opacity="0.8"/>
+    <text x="213" y="682" font-family="'DejaVu Sans', sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#E6E6F2">Analytics</text>
+    <text x="213" y="702" font-family="'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#7E7E95">Lorem ipsum dolor</text>
+    <rect x="332" y="604" width="206" height="128" rx="10" fill="#1C1C2B" stroke="#3A3A52"/>
+    <rect x="422" y="622" width="26" height="26" rx="6" fill="#6366F1" opacity="0.8"/>
+    <text x="435" y="682" font-family="'DejaVu Sans', sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#E6E6F2">Financeiro</text>
+    <text x="435" y="702" font-family="'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#7E7E95">Dolor sit amet</text>
+    <rect x="554" y="604" width="206" height="128" rx="10" fill="#1C1C2B" stroke="#3A3A52"/>
+    <rect x="644" y="622" width="26" height="26" rx="6" fill="#6366F1" opacity="0.8"/>
+    <text x="657" y="682" font-family="'DejaVu Sans', sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#E6E6F2">Seguran&#231;a</text>
+    <text x="657" y="702" font-family="'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle" fill="#7E7E95">Adipiscing elit</text>
+  </g>
+
+  <!-- RIGHT: editorial -->
+  <text x="820" y="240" font-family="'DejaVu Sans Mono', monospace" font-size="11" letter-spacing="2" fill="#C6F24E">DIRE&#199;&#195;O PR&#211;PRIA</text>
+  <text x="820" y="262" font-family="'DejaVu Sans Mono', monospace" font-size="11" fill="#6E6B65">rubrica 93/100</text>
+
+  <rect x="820" y="290" width="700" height="470" rx="16" fill="#F5F1E8" stroke="#D9D2C3"/>
+  <line x1="820" y1="352" x2="1520" y2="352" stroke="#DDD5C6"/>
+  <text x="852" y="330" font-family="Georgia, serif" font-size="19" font-weight="600" fill="#17150F">Atlas</text>
+  <text x="1180" y="328" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" letter-spacing="1" fill="#6F685C">01 PRODUTO</text>
+  <text x="1266" y="328" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" letter-spacing="1" fill="#6F685C">02 PRE&#199;O</text>
+  <text x="1352" y="328" font-family="'DejaVu Sans Mono', monospace" font-size="9.5" letter-spacing="1" fill="#6F685C">03 DI&#193;RIO</text>
+
+  <!-- headline confined to the left 4/5 so the ledger never collides -->
+  <text x="852" y="412" font-family="Georgia, serif" font-size="31" letter-spacing="-.6" fill="#17150F">Seu dinheiro, com</text>
+  <text x="852" y="450" font-family="Georgia, serif" font-size="31" font-style="italic" letter-spacing="-.6" fill="#6E1E23">hor&#225;rio de chegada.</text>
+  <text x="852" y="486" font-family="'DejaVu Sans', sans-serif" font-size="12.5" fill="#5D574D">O Atlas separa seu imposto, sua reserva e seu</text>
+  <text x="852" y="504" font-family="'DejaVu Sans', sans-serif" font-size="12.5" fill="#5D574D">sal&#225;rio na mesma tarde em que o PIX cai.</text>
+
+  <rect x="852" y="532" width="196" height="34" rx="3" fill="#6E1E23"/>
+  <text x="868" y="554" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="#F5F1E8">Abrir meu primeiro di&#225;rio</text>
+  <text x="1064" y="554" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#6E1E23">ver exemplo &#8594;</text>
+
+  <!-- proof line instead of the ledger collision -->
+  <line x1="852" y1="600" x2="1490" y2="600" stroke="#DDD5C6"/>
+  <text x="852" y="632" font-family="'DejaVu Sans Mono', monospace" font-size="9" letter-spacing="1.4" fill="#6F685C">1.412 FREELANCERS FECHARAM O M&#202;S EM DIA</text>
+  <text x="852" y="664" font-family="Georgia, serif" font-size="16" fill="#17150F">&#8220;O imposto j&#225; estava separado antes de eu lembrar</text>
+  <text x="852" y="688" font-family="Georgia, serif" font-size="16" fill="#17150F">que existia.&#8221; &#8212; Marina R., design de marca</text>
+
+  <!-- ledger panel -->
+  <line x1="1176" y1="382" x2="1176" y2="572" stroke="#DDD5C6"/>
+  <text x="1200" y="392" font-family="'DejaVu Sans Mono', monospace" font-size="9" letter-spacing="1.4" fill="#6F685C">14 NOV &#183; TER&#199;A</text>
+  <text x="1478" y="392" font-family="'DejaVu Sans Mono', monospace" font-size="9" letter-spacing="1.4" fill="#6F685C" text-anchor="end">HOJE</text>
+  <line x1="1200" y1="406" x2="1478" y2="406" stroke="#C9C1B1"/>
+  <text x="1200" y="434" font-family="'DejaVu Sans Mono', monospace" font-size="9" fill="#6F685C">PF-01</text>
+  <text x="1250" y="434" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#17150F">Cliente Vertex</text>
+  <text x="1478" y="434" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#17150F" text-anchor="end">+ R$ 4.200,00</text>
+  <line x1="1200" y1="448" x2="1478" y2="448" stroke="#DDD5C6"/>
+  <text x="1200" y="476" font-family="'DejaVu Sans Mono', monospace" font-size="9" fill="#6F685C">PF-02</text>
+  <text x="1250" y="476" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#17150F">Imposto separado</text>
+  <text x="1478" y="476" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#17150F" text-anchor="end">&#8722; R$ 588,00</text>
+  <line x1="1200" y1="490" x2="1478" y2="490" stroke="#DDD5C6"/>
+  <text x="1200" y="518" font-family="'DejaVu Sans Mono', monospace" font-size="9" fill="#6F685C">PF-03</text>
+  <text x="1250" y="518" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#17150F">Reserva</text>
+  <text x="1478" y="518" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#17150F" text-anchor="end">R$ 9.640,00</text>
+  <line x1="1200" y1="532" x2="1478" y2="532" stroke="#DDD5C6"/>
+  <text x="1200" y="560" font-family="'DejaVu Sans Mono', monospace" font-size="9" fill="#6E1E23">PF-04</text>
+  <text x="1250" y="560" font-family="'DejaVu Sans', sans-serif" font-size="10.5" fill="#17150F">Seu sal&#225;rio</text>
+  <text x="1478" y="560" font-family="'DejaVu Sans Mono', monospace" font-size="10" fill="#6E1E23" text-anchor="end">R$ 3.612,00</text>
+  <line x1="1200" y1="574" x2="1478" y2="574" stroke="#C9C1B1"/>
+
+  <!-- diagnostics -->
+  <text x="80" y="812" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" letter-spacing="1.6" fill="#A19E97">DIAGN&#211;STICO &#183; PADR&#195;O</text>
+  <text x="80" y="838" font-family="'DejaVu Sans', sans-serif" font-size="11.5" fill="#ED8C81">A1 gradiente roxo no texto</text>
+  <text x="80" y="860" font-family="'DejaVu Sans', sans-serif" font-size="11.5" fill="#ED8C81">D5 tudo centralizado</text>
+  <text x="80" y="882" font-family="'DejaVu Sans', sans-serif" font-size="11.5" fill="#ED8C81">D3 tr&#234;s cards iguais com &#237;cone decorativo</text>
+
+  <text x="820" y="812" font-family="'DejaVu Sans Mono', monospace" font-size="10.5" letter-spacing="1.6" fill="#A19E97">DECIS&#213;ES &#183; DIRE&#199;&#195;O PR&#211;PRIA</text>
+  <text x="820" y="838" font-family="'DejaVu Sans', sans-serif" font-size="11.5" fill="#C6F24E">tese: o app como livro-raz&#227;o</text>
+  <text x="820" y="860" font-family="'DejaVu Sans', sans-serif" font-size="11.5" fill="#C6F24E">serif de autoridade + mono tabular</text>
+  <text x="820" y="882" font-family="'DejaVu Sans', sans-serif" font-size="11.5" fill="#C6F24E">oxblood sobre bone, n&#250;mero espec&#237;fico</text>
+</svg>

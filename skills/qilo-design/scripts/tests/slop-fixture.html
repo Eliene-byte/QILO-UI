@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Welcome to Your Headline Here</title>
+<style>
+body { font-family: Arial, sans-serif; background: #ffffff; color: #000000; }
+.hero { text-align: center; padding: 24px; margin: 24px; }
+.hero h1 { font-size: 48px; background: linear-gradient(90deg, #7c3aed, #6366f1, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: #9a9a9a; font-size: 16px; }
+.cta { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 12px 24px; border-radius: 8px; }
+.blob { position: absolute; width: 500px; height: 500px; background: radial-gradient(#8b5cf6, transparent); filter: blur(80px); }
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 24px; }
+.card { background: #fff; box-shadow: 0 10px 30px rgba(124,58,237,.3); border-radius: 16px; padding: 24px; }
+.glass { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); }
+.glass2 { background: rgba(255,255,255,0.08); backdrop-filter: blur(16px); }
+button { background: #6366f1; border-radius: 8px; transition: all 0.3s ease; cursor: pointer; }
+button:hover { background: #818cf8; }
+a { outline: none; }
+.slow { transition: width 3s ease; }
+</style>
+</head>
+<body>
+<div class="blob"></div>
+<div class="hero">
+  <span>🚀 Novo</span>
+  <h1>Lorem ipsum dolor sit amet consectetur</h1>
+  <p>Transforme seu futuro com soluções inovadoras e inteligência de ponta.</p>
+  <a class="cta" href="#">Começar agora</a>
+  <a class="cta" href="#">Saiba mais</a>
+</div>
+<div class="cards">
+  <div class="card"><span>📊</span><h3>Analytics</h3><p>Lorem ipsum dolor sit amet.</p></div>
+  <div class="card"><span>💰</span><h3>Finance</h3><p>Dolor sit amet consectetur.</p></div>
+  <div class="card"><span>🔒</span><h3>Security</h3><p>Consectetur adipiscing elit.</p></div>
+</div>
+<div class="glass glass2 card" onclick="doThing()">Glass card</div>
+<input type="email" placeholder="Seu email">
+<img src="hero.jpg">
+<button>Clique aqui</button>
+<div class="slow">width animation</div>
+</body>
+</html>

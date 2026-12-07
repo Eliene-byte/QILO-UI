@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.04"/></feComponentTransfer></filter>
+    <clipPath id="card"><rect x="1040" y="150" width="420" height="520" rx="3"/></clipPath>
+  </defs>
+
+  <!-- ground -->
+  <rect width="1600" height="900" fill="#F3EDE4"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.5"/>
+
+  <!-- header -->
+  <line x1="0" y1="76" x2="1600" y2="76" stroke="#CDC8C0"/>
+  <g transform="translate(96 38)">
+    <path d="M0 -11 A11 11 0 0 1 0 11 Z" fill="#C2622E"/>
+    <path d="M0 -11 A11 11 0 0 0 0 11" fill="none" stroke="#21201B" stroke-width="1.2"/>
+  </g>
+  <text x="128" y="45" font-family="Georgia, 'DejaVu Serif', serif" font-size="21" font-weight="600" fill="#21201B">Casa Amora</text>
+  <text x="1000" y="45" font-family="'DejaVu Sans', sans-serif" font-size="14" fill="#5F5E5B">Menu</text>
+  <text x="1080" y="45" font-family="'DejaVu Sans', sans-serif" font-size="14" fill="#5F5E5B">A casa</text>
+  <text x="1170" y="45" font-family="'DejaVu Sans', sans-serif" font-size="14" fill="#5F5E5B">Visita</text>
+  <rect x="1268" y="16" width="236" height="44" fill="#C2622E" rx="2"/>
+  <text x="1290" y="44" font-family="'DejaVu Sans', sans-serif" font-size="14" font-weight="500" fill="#12100E">Entrar na carta</text>
+
+  <!-- hero kicker -->
+  <text x="96" y="196" font-family="'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="2.4" fill="#5F5E5B">NATAL &#183; RN &#183; DESDE 2019</text>
+  <line x1="352" y1="191" x2="416" y2="191" stroke="#CDC8C0"/>
+
+  <!-- headline -->
+  <text x="96" y="318" font-family="Georgia, 'DejaVu Serif', serif" font-size="96" font-weight="600" letter-spacing="-2.4" fill="#21201B">Sol na x&#237;cara,</text>
+  <text x="96" y="414" font-family="Georgia, 'DejaVu Serif', serif" font-size="96" font-weight="600" letter-spacing="-2.4" fill="#C2622E">sal no ar.</text>
+
+  <!-- lead -->
+  <text x="96" y="486" font-family="'DejaVu Sans', sans-serif" font-size="19" fill="#5F5E5B">Torra pr&#243;pria, quatro m&#233;todos e um menu curto</text>
+  <text x="96" y="516" font-family="'DejaVu Sans', sans-serif" font-size="19" fill="#5F5E5B">que muda com a mar&#233;. O caf&#233; do dia &#233; escrito</text>
+  <text x="96" y="546" font-family="'DejaVu Sans', sans-serif" font-size="19" fill="#5F5E5B">&#224; m&#227;o no balc&#227;o &#224;s 6h45.</text>
+
+  <!-- actions -->
+  <rect x="96" y="596" width="182" height="52" fill="#C2622E" rx="2"/>
+  <text x="122" y="628" font-family="'DejaVu Sans', sans-serif" font-size="15" font-weight="500" fill="#12100E">Ver o menu</text>
+  <text x="306" y="628" font-family="'DejaVu Sans Mono', monospace" font-size="14" fill="#21201B">Como chegar &#8594;</text>
+
+  <!-- aside card: the arc motif (sun + cup) -->
+  <rect x="1040" y="150" width="420" height="520" fill="#F9F5EE" stroke="#CDC8C0" rx="3"/>
+  <g clip-path="url(#card)">
+    <circle cx="1394" cy="216" r="196" fill="#C2622E" opacity="0.94"/>
+    <circle cx="1188" cy="306" r="122" fill="none" stroke="#21201B" stroke-width="1"/>
+    <circle cx="1188" cy="306" r="122" fill="#C2622E" opacity="0.16"/>
+  </g>
+  <text x="1072" y="580" font-family="'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="2" fill="#5F5E5B">CAF&#201; DO DIA &#183; 07 DEZ</text>
+  <text x="1072" y="616" font-family="Georgia, 'DejaVu Serif', serif" font-size="27" font-weight="600" fill="#21201B">Catua&#237; amarelo</text>
+  <text x="1072" y="644" font-family="'DejaVu Sans Mono', monospace" font-size="13" fill="#5F5E5B">Serra do Brigadeiro &#183; MG &#183; 60 ml &#183; R$ 12,00</text>
+
+  <!-- today line -->
+  <line x1="1040" y1="700" x2="1460" y2="700" stroke="#CDC8C0"/>
+  <circle cx="1048" cy="726" r="4.5" fill="#17793B"/>
+  <text x="1064" y="731" font-family="'DejaVu Sans', sans-serif" font-size="14" fill="#21201B">Aberto at&#233; 17h</text>
+  <text x="1352" y="731" font-family="'DejaVu Sans Mono', monospace" font-size="13" fill="#5F5E5B">07h &#8211; 17h</text>
+
+  <!-- ticker strip -->
+  <line x1="0" y1="782" x2="1600" y2="782" stroke="#CDC8C0"/>
+  <line x1="0" y1="828" x2="1600" y2="828" stroke="#CDC8C0"/>
+  <text x="96" y="811" font-family="'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="1.6" fill="#5F5E5B">TORRA TODA QUARTA &#183; GR&#195;OS RASTREADOS &#183; COADO SEM PRESSA &#183; CAF&#201; DO DIA &#192;S 6H45 &#183; TORRA TODA QUARTA &#183; GR&#195;OS RASTREADOS</text>
+
+  <!-- menu peek: proof the page continues -->
+  <text x="96" y="880" font-family="'DejaVu Sans Mono', monospace" font-size="12" letter-spacing="2" fill="#C2622E">02 &#183; MENU</text>
+  <text x="212" y="880" font-family="Georgia, 'DejaVu Serif', serif" font-size="20" fill="#21201B">Quatro cap&#237;tulos, nenhuma pressa.</text>
+  <text x="1000" y="880" font-family="'DejaVu Sans Mono', monospace" font-size="12" fill="#767572">01 Coados &#183; 02 Espressos &#183; 03 Da feira &#183; 04 Gr&#227;os</text>
+</svg>

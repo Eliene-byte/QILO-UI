@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas — o diário financeiro do freelancer</title>
+<meta name="description" content="Descrição de 120 a 160 caracteres que diz o que a página entrega, para quem, e por que importa agora.">
+<meta name="theme-color" content="#F4F1EA">
+<meta property="og:title" content="Título específico da página">
+<meta property="og:description" content="A mesma promessa da meta description, sem repetir o headline ao pé da letra.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317150F'/%3E%3Cpath d='M9 23V9h4l6 9V9h4v14h-4l-6-9v9z' fill='%23F4F1EA'/%3E%3C/svg%3E">
+<style>
+/* ------------------------------------------------------------------
+   QILO skeleton · tokens are the contract; components never use raw hex
+   Direction contract: replace the palette/type values in :root only.
+------------------------------------------------------------------ */
+:root {
+  /* color · quiet-bone world (derive with: theme.py build --world …) */
+  --bg: #F4F1EA;
+  --surface: #FAF8F3;
+  --sunken: #E8E5DF;
+  --border: #CCC9C2;
+  --ink: #17150F;
+  --muted: #53514D;
+  --faint: #696864;
+  --accent: #8A5A2B;
+  --accent-hover: #794814;
+  --accent-ink: #FAF8F3;
+  --focus: #8A5A2B;
+  --success: #1D7D3E;
+  --danger: #A7463E;
+
+  /* type · one ratio (1.333 editorial / 1.25 product) */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --text--1: 0.8125rem;
+  --text-0: 1rem;
+  --text-1: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-3: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --text-4: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --text-5: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  --leading-display: 1.02;
+  --leading-body: 1.6;
+  --tracking-display: -0.028em;
+  --tracking-label: 0.1em;
+
+  /* space · 4-point scale, 8 steps */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* shape & depth · one system */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 1px 2px rgb(23 21 15 / 0.06), 0 12px 32px -16px rgb(23 21 15 / 0.22);
+
+  /* motion · one signature (editorial reveal) */
+  --ease-decisive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-reveal: 560ms;
+
+  /* layout */
+  --container: min(100% - 2.5rem, 1200px);
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-0);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 620;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-5); max-width: 18ch; }
+h2 { font-size: var(--text-3); max-width: 26ch; }
+p { max-width: 66ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.skip {
+  position: absolute; left: var(--space-4); top: -100%;
+  z-index: 100; padding: var(--space-3) var(--space-4);
+  background: var(--ink); color: var(--bg);
+  border-radius: var(--radius-sm); text-decoration: none;
+}
+.skip:focus-visible { top: var(--space-4); }
+
+/* ---------- shell ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--gutter);
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  display: inline-flex; align-items: baseline; gap: var(--space-2);
+  font-weight: 640; letter-spacing: -0.01em; text-decoration: none;
+}
+.brand__mark {
+  width: 1.75rem; height: 1.75rem; border-radius: 6px;
+  background: var(--ink); color: var(--bg);
+  display: grid; place-items: center;
+  font-size: var(--text--1); font-family: var(--font-mono);
+}
+.nav { display: flex; align-items: center; gap: var(--space-6); }
+.nav__link {
+  font-size: var(--text--1); letter-spacing: 0.02em;
+  text-decoration: none; color: var(--muted);
+  transition: color var(--dur-fast) linear;
+}
+.nav__link:hover { color: var(--ink); }
+.nav__link[aria-current="page"] { color: var(--ink); font-weight: 560; }
+.nav__cta { display: inline-flex; }
+
+main { display: block; }
+.section { padding-block: var(--space-24); }
+.section--tight { padding-block: var(--space-16); }
+.container { width: var(--container); margin-inline: auto; }
+.muted { color: var(--muted); }
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text--1);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- hero: editorial asymmetric 7/5 (never centered) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding-block: var(--space-24) var(--space-16);
+}
+.hero__copy { display: grid; gap: var(--space-6); }
+.hero__lead { font-size: var(--text-1); color: var(--muted); max-width: 46ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.hero__aside {
+  border-left: 1px solid var(--border);
+  padding-left: var(--space-6);
+  display: grid; gap: var(--space-4);
+}
+.hero__figure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: grid; gap: var(--space-3);
+}
+.hero__figure svg { width: 100%; height: auto; }
+
+/* ---------- controls ---------- */
+.btn {
+  --btn-bg: var(--accent);
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--btn-bg);
+  color: var(--accent-ink);
+  font-weight: 560; font-size: var(--text-0);
+  text-decoration: none; cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-tactile),
+              background-color var(--dur-fast) linear;
+}
+.btn:hover { --btn-bg: var(--accent-hover); }
+.btn:active { transform: scale(0.98); }
+.btn[disabled], .btn[aria-disabled="true"] {
+  --btn-bg: var(--sunken);
+  color: var(--faint);
+  cursor: not-allowed;
+  transform: none;
+}
+.btn--ghost {
+  background: transparent; color: var(--ink);
+  border-color: var(--border);
+}
+.btn--ghost:hover { background: var(--surface); }
+
+/* ---------- ledger: hairline rows, tabular numerals (one signature motif) ---------- */
+.ledger {
+  list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--border);
+}
+.ledger__row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.ledger__code { font-family: var(--font-mono); font-size: var(--text--1); color: var(--muted); }
+.ledger__value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ledger__value--accent { color: var(--accent); }
+
+/* ---------- cards: unequal by design ---------- */
+.cards { display: grid; gap: var(--space-4); grid-template-columns: 1.4fr 1fr; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid; gap: var(--space-3); align-content: start;
+}
+.card--lead { grid-row: span 2; background: var(--ink); color: var(--bg); }
+.card--lead .muted { color: color-mix(in oklab, var(--bg) 72%, var(--ink)); }
+
+/* ---------- form ---------- */
+.field { display: grid; gap: var(--space-2); max-width: 26rem; }
+.field label { font-size: var(--text--1); letter-spacing: 0.02em; }
+.field input {
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--dur-fast) linear;
+}
+.field input:hover { border-color: var(--faint); }
+.field input:focus-visible { border-color: var(--focus); }
+.field__hint { font-size: var(--text--1); color: var(--muted); }
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: var(--space-12);
+  color: var(--muted);
+  font-size: var(--text--1);
+}
+.site-footer .container {
+  display: flex; flex-wrap: wrap; gap: var(--space-6);
+  justify-content: space-between; align-items: baseline;
+}
+
+/* ---------- signature: editorial reveal (single choreography) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: reveal var(--dur-reveal) var(--ease-decisive) forwards;
+  }
+  .reveal:nth-child(2) { animation-delay: 60ms; }
+  .reveal:nth-child(3) { animation-delay: 120ms; }
+  .reveal:nth-child(4) { animation-delay: 180ms; }
+}
+@keyframes reveal {
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- recompose at 900px, not just stack ---------- */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-block: var(--space-16) var(--space-12); }
+  .hero__aside { border-left: 0; border-top: 1px solid var(--border); padding: var(--space-6) 0 0; }
+  .hero__figure { order: -1; }
+  .cards { grid-template-columns: 1fr; }
+  .card--lead { grid-row: auto; }
+  .nav__link:not(.nav__cta .btn) { display: none; }
+  .nav { gap: var(--space-3); }
+}
+@media (max-width: 480px) {
+  .ledger__row { grid-template-columns: 4.5rem minmax(0, 1fr) auto; font-size: var(--text--1); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Marca — início">
+    <span class="brand__mark" aria-hidden="true">M</span>
+    marca
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__link" href="#produto">Produto</a>
+    <a class="nav__link" href="#diario">Diário</a>
+    <a class="nav__link" href="#precos">Preços</a>
+    <span class="nav__cta"><a class="btn" href="#precos">Abrir conta</a></span>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="container hero" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="label reveal">01 · lançamento</p>
+      <h1 id="hero-title" class="reveal">Título com uma tese, não com um slogan.</h1>
+      <p class="hero__lead reveal">Subtítulo que explica o como em duas linhas e remove a dúvida principal do público.</p>
+      <div class="hero__actions reveal">
+        <a class="btn" href="#precos">Ver planos</a>
+        <a class="hero__link" href="#produto">Como funciona →</a>
+      </div>
+    </div>
+    <aside class="hero__aside" aria-label="Resumo em números">
+      <p class="label">Hoje</p>
+      <div class="hero__figure">
+        <svg viewBox="0 0 320 180" role="img" aria-labelledby="fig-title">
+          <title id="fig-title">Gráfico de barras com entradas semanais e uma linha de meta</title>
+          <g fill="var(--border)">
+            <rect x="12" y="96" width="26" height="60" rx="2"/>
+            <rect x="52" y="72" width="26" height="84" rx="2"/>
+            <rect x="92" y="84" width="26" height="72" rx="2"/>
+            <rect x="132" y="48" width="26" height="108" rx="2"/>
+            <rect x="172" y="64" width="26" height="92" rx="2"/>
+            <rect x="212" y="36" width="26" height="120" rx="2"/>
+          </g>
+          <rect x="252" y="26" width="26" height="130" rx="2" fill="var(--accent)"/>
+          <line x1="8" y1="26" x2="300" y2="26" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="8" y="18" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)">meta R$ 12.400</text>
+        </svg>
+        <p class="muted" style="font-size: var(--text--1); font-variant-numeric: tabular-nums;">
+          + R$ 3.180,00 na última semana · 6 semanas acima da meta
+        </p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="produto" class="section section--tight" aria-labelledby="produto-title">
+    <div class="container">
+      <p class="label">02 · o mecanismo</p>
+      <h2 id="produto-title">Um mecanismo próprio, explicado com precisão.</h2>
+      <ul class="ledger" role="list" style="margin-top: var(--space-8);">
+        <li class="ledger__row">
+          <span class="ledger__code">PF-01</span>
+          <span>Entrada registrada na mesma tarde do PIX</span>
+          <span class="ledger__value">+ R$ 4.200,00</span>
+        </li>
+        <li class="ledger__row">
+          <span class="ledger__code">PF-02</span>
+          <span>Imposto separado automaticamente</span>
+          <span class="ledger__value">− R$ 588,00</span>
+        </li>
+        <li class="ledger__row">
+          <span class="ledger__code">PF-03</span>
+          <span>Reserva de segurança atualizada</span>
+          <span class="ledger__value ledger__value--accent">R$ 9.640,00</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="diario" class="section" aria-labelledby="diario-title">
+    <div class="container">
+      <p class="label">03 · detalhes</p>
+      <h2 id="diario-title">Hierarquia por escala, não por cor.</h2>
+      <div class="cards" style="margin-top: var(--space-8);">
+        <article class="card card--lead">
+          <p class="label">principal</p>
+          <h3 style="font-size: var(--text-2);">O cartão líder carrega a ideia central</h3>
+          <p class="muted">Texto curto que sustenta o argumento com um número específico: 1.412 pessoas fecharam o mês em dia.</p>
+        </article>
+        <article class="card">
+          <h3 style="font-size: var(--text-1);">Secundário com peso menor</h3>
+          <p class="muted" style="font-size: var(--text--1);">Detalhe de apoio em uma frase.</p>
+        </article>
+        <article class="card">
+          <h3 style="font-size: var(--text-1);">Terceiro, ainda menor</h3>
+          <p class="muted" style="font-size: var(--text--1);">Nunca três cartões idênticos como argumento inteiro.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="precos" class="section section--tight" aria-labelledby="precos-title">
+    <div class="container">
+      <p class="label">04 · começar</p>
+      <h2 id="precos-title">Um convite, um campo, um estado de sucesso.</h2>
+      <form class="field" style="margin-top: var(--space-6);" novalidate>
+        <label for="email">Seu e-mail profissional</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@estudio.com.br" aria-describedby="email-hint" required>
+        <p class="field__hint" id="email-hint">Enviamos um acesso de teste. Sem cartão.</p>
+        <button class="btn" type="submit" style="justify-self: start;">Receber acesso</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 Marca · São Paulo</p>
+    <p>Feito com atenção ao detalhe · <a href="#conteudo">voltar ao topo</a></p>
+  </div>
+</footer>
+
+<script>
+// QILO skeleton: enhance only; the page works without JS.
+(() => {
+  const form = document.querySelector('form');
+  if (!form) return;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    if (!button || button.disabled) return;
+    button.disabled = true;
+    button.style.setProperty('--btn-bg', 'var(--sunken)');
+    button.style.setProperty('color', 'var(--faint)');
+    button.textContent = 'Enviando…';
+    window.setTimeout(() => {
+      button.textContent = 'Acesso a caminho ✓';
+      button.removeAttribute('disabled');
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>

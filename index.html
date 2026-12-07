@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QILO Design · a skill que transforma prompt vago em design de estúdio</title>
+<meta name="description" content="Uma skill de design engineering para agentes de IA: decide direção de arte, executa com craft medido e audita com gates executáveis. Veja os exemplos e as ferramentas.">
+<meta name="theme-color" content="#0C0D0C">
+<meta property="og:title" content="QILO Design · design de estúdio a partir de prompt vago">
+<meta property="og:description" content="7 movimentos, 12 perfis de direção, pisos numéricos de craft e três gates executáveis. Abra os exemplos e compare.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0D0C'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23D8FF5C' stroke-width='2'/%3E%3Cpath d='M16 7v18' stroke='%23D8FF5C' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* =====================================================================
+   QILO · gallery.  Direction: Midnight Instrument + gallery aperture.
+   Type: Sora (display, product) · Inter (body) · JetBrains Mono (meta).
+   One accent (lichen lime), area budget ≤ 10%. One signature: the
+   aperture ring that frames each example, echoing the skill's gate.
+   ===================================================================== */
+:root {
+  --bg: #0C0D0C;
+  --surface: #131513;
+  --sunken: #080908;
+  --border: #262926;
+  --ink: #F2F1EC;
+  --muted: #A5A79E;
+  --faint: #767A70;
+  --accent: #D8FF5C;
+  --accent-ink: #0C0D0C;
+  --accent-text: #D8FF5C;
+  --focus: #D8FF5C;
+  --danger: #ED8C81;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --t--1: .8125rem;
+  --t-0: 1rem;
+  --t-1: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
+  --t-2: clamp(1.25rem, 1.1rem + .7vw, 1.625rem);
+  --t-3: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+  --t-4: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem;
+  --s-6: 1.5rem; --s-8: 2rem; --s-12: 3rem; --s-16: 4rem; --s-24: 6rem;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --r: 4px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg) var(--grain); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--t-0); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--r); }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.skip { position: absolute; left: 1rem; top: -100%; z-index: 50; padding: .75rem 1rem; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.skip:focus-visible { top: 1rem; }
+.container { width: min(100% - 2.5rem, 1240px); margin-inline: auto; }
+.mono { font-family: var(--font-mono); font-size: var(--t--1); letter-spacing: .04em; }
+.kicker { font-family: var(--font-mono); font-size: var(--t--1); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-text); }
+.muted { color: var(--muted); }
+
+.site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: .625rem; font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; text-decoration: none; font-size: 1.0625rem; }
+.brand svg { width: 24px; height: 24px; }
+.nav { display: flex; align-items: center; gap: var(--s-6); }
+.nav a { font-size: var(--t--1); text-decoration: none; color: var(--muted); transition: color .16s linear; }
+.nav a:hover { color: var(--ink); }
+.nav .ghost { border: 1px solid var(--border); border-radius: var(--r); padding: .5rem .875rem; color: var(--ink); transition: border-color .16s linear, background-color .16s linear; }
+.nav .ghost:hover { border-color: var(--faint); background: var(--surface); }
+
+/* HERO · asymmetric 8/4, the aperture is the one bold move */
+.hero { padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2rem, 4vw, 3rem); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(2rem, 5vw, 4rem); align-items: end; }
+.hero h1 { font-family: var(--font-display); font-size: var(--t-4); font-weight: 600; line-height: .98; letter-spacing: -.035em; margin-block: var(--s-6) var(--s-6); max-width: 14ch; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero__lead { font-size: var(--t-1); color: var(--muted); max-width: 52ch; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-8); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .75rem 1.25rem; border-radius: var(--r); border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: var(--t--1); text-decoration: none; transition: background-color .16s linear, border-color .16s linear; }
+.btn:hover { background: color-mix(in oklab, var(--accent) 86%, white); }
+.btn:active { transform: translateY(1px); }
+.btn[aria-disabled="true"] { background: var(--sunken); border-color: var(--border); color: var(--faint); cursor: not-allowed; }
+.btn--ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+.btn--ghost:hover { background: var(--surface); border-color: var(--faint); }
+.aperture { position: relative; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 50%; display: grid; place-items: center; }
+.aperture::before, .aperture::after { content: ""; position: absolute; border: 1px solid var(--border); border-radius: 50%; }
+.aperture::before { inset: 12%; }
+.aperture::after { inset: 26%; }
+.aperture__blade { position: absolute; inset: 38%; border-radius: 50%; background: var(--accent); opacity: .9; }
+.aperture__label { position: absolute; bottom: -1.5rem; font-family: var(--font-mono); font-size: var(--t--1); color: var(--faint); letter-spacing: .08em; }
+
+/* PROOF · three numbers, tabular, no logo bar */
+.proof { border-block: 1px solid var(--border); }
+.proof ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.proof li { padding-block: var(--s-6); padding-inline: var(--s-4) var(--s-6); border-inline-start: 1px solid var(--border); display: grid; gap: .125rem; }
+.proof li:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.proof strong { font-family: var(--font-mono); font-size: var(--t-2); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.proof span { font-size: var(--t--1); color: var(--muted); }
+
+.section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.section__head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s-8); align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.section h2 { font-family: var(--font-display); font-size: var(--t-3); font-weight: 600; line-height: 1.02; letter-spacing: -.025em; max-width: 22ch; margin-top: var(--s-4); }
+.section__head p { color: var(--muted); font-size: var(--t--1); }
+
+/* GALLERY · unequal tiles, aperture frames, status legs */
+.gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-4); }
+.tile { position: relative; grid-column: span 4; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; background: var(--surface); display: grid; grid-template-rows: auto 1fr auto; text-decoration: none; transition: border-color .18s linear, transform .18s var(--ease); }
+.tile:hover { border-color: var(--faint); transform: translateY(-2px); }
+.tile--lead { grid-column: span 8; }
+.tile--wide { grid-column: span 12; }
+.tile__frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sunken); border-bottom: 1px solid var(--border); }
+.tile--lead .tile__frame { aspect-ratio: 16 / 8; }
+.tile__frame img { width: 100%; height: 100%; object-fit: cover; }
+.tile__badge { position: absolute; top: .75rem; left: .75rem; font-family: var(--font-mono); font-size: var(--t--1); letter-spacing: .08em; text-transform: uppercase; background: color-mix(in oklab, var(--bg) 82%, transparent); border: 1px solid var(--border); border-radius: 999px; padding: .1875rem .5rem; }
+.tile__body { padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+.tile__body h3 { font-family: var(--font-display); font-size: var(--t-1); font-weight: 600; letter-spacing: -.01em; }
+.tile__body p { font-size: var(--t--1); color: var(--muted); }
+.tile__gates { display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0 var(--s-4) var(--s-4); }
+.leg { font-family: var(--font-mono); font-size: var(--t--1); border: 1px solid var(--border); border-radius: 999px; padding: .125rem .5rem; color: var(--muted); }
+.leg--ok { color: var(--accent-text); border-color: color-mix(in oklab, var(--accent) 40%, var(--border)); }
+.tile__cta { padding: 0 var(--s-4) var(--s-4); font-family: var(--font-mono); font-size: var(--t--1); color: var(--accent-text); }
+
+/* SYSTEM · the seven moves as a numbered ledger */
+.moves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-12); border-top: 1px solid var(--border); }
+.move { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: var(--s-4); align-items: baseline; padding-block: var(--s-4); border-bottom: 1px solid var(--border); }
+.move__n { font-family: var(--font-mono); font-size: var(--t--1); color: var(--accent-text); }
+.move h3 { font-size: var(--t-0); font-weight: 600; font-family: var(--font-display); letter-spacing: -.01em; }
+.move p { grid-column: 2; font-size: var(--t--1); color: var(--muted); }
+.move__exit { font-family: var(--font-mono); font-size: var(--t--1); color: var(--faint); white-space: nowrap; }
+
+/* LAYERS · dense ledger of capability */
+.layers { border-top: 1px solid var(--border); }
+.layer { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); padding-block: var(--s-4); border-bottom: 1px solid var(--border); align-items: baseline; }
+.layer h3 { font-family: var(--font-mono); font-size: var(--t--1); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.layer p { font-size: var(--t--1); color: var(--muted); }
+.layer b { color: var(--ink); font-weight: 500; }
+
+/* QUICKSTART */
+.code { background: var(--sunken); border: 1px solid var(--border); border-radius: var(--r); padding: var(--s-4); overflow-x: auto; }
+.code pre { margin: 0; font-family: var(--font-mono); font-size: var(--t--1); line-height: 1.7; color: var(--ink); }
+.code .c { color: var(--faint); }
+.code .a { color: var(--accent-text); }
+.quick { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.stack { display: grid; gap: var(--s-4); }
+.stack h3 { font-family: var(--font-display); font-size: var(--t-1); font-weight: 600; }
+
+/* CTA */
+.final { border-top: 1px solid var(--border); }
+.final .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: end; }
+.final h2 { font-family: var(--font-display); font-size: var(--t-3); font-weight: 600; line-height: 1; letter-spacing: -.03em; max-width: 20ch; margin-top: var(--s-4); }
+.final p { color: var(--muted); font-size: var(--t--1); margin-top: var(--s-4); max-width: 44ch; }
+
+footer { border-top: 1px solid var(--border); padding-block: var(--s-8); }
+footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); color: var(--faint); font-size: var(--t--1); font-family: var(--font-mono); }
+footer a { color: var(--faint); }
+footer a:hover { color: var(--ink); }
+
+@media (max-width: 960px) {
+  .hero__grid, .section__head, .quick, .final .container { grid-template-columns: 1fr; }
+  .aperture { max-width: 280px; }
+  .tile, .tile--lead { grid-column: span 6; }
+  .moves { grid-template-columns: 1fr; }
+  .layer { grid-template-columns: 8rem minmax(0, 1fr); }
+  .layer p:last-child { grid-column: 2; }
+  .proof ul { grid-template-columns: 1fr; }
+  .proof li { border-inline-start: 0; border-bottom: 1px solid var(--border); padding-inline: 0; }
+  .proof li:last-child { border-bottom: 0; }
+}
+@media (max-width: 640px) {
+  .tile, .tile--lead { grid-column: span 12; }
+  .nav a:not(.ghost) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .tile:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#galeria">Pular para os exemplos</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#topo" aria-label="QILO Design, início">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+        <path d="M12 3v18" stroke="var(--accent)" stroke-width="1.6"/>
+      </svg>
+      QILO Design
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#galeria">Exemplos</a>
+      <a href="#sistema">Sistema</a>
+      <a href="#gates">Gates</a>
+      <a class="ghost" href="skills/qilo-design/examples/before-after.html">Antes / depois</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <p class="kicker">skill · agent skills · v1.0</p>
+        <h1 id="hero-title">Prompt vago entra. <em>Design de estúdio</em> sai.</h1>
+        <p class="hero__lead">Uma skill para agentes de IA que decide a direção de arte, executa com craft medido e se audita com gates executáveis — antes de qualquer coisa ser chamada de “pronta”.</p>
+        <div class="hero__actions">
+          <a class="btn" href="skills/qilo-design/SKILL.md">Ler o SKILL.md</a>
+          <a class="btn btn--ghost" href="#galeria">Ver os exemplos</a>
+        </div>
+      </div>
+      <div class="aperture" aria-hidden="true">
+        <div class="aperture__blade"></div>
+        <span class="aperture__label">o gate · 90/100</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="proof" aria-label="Números da skill">
+    <div class="container">
+      <ul>
+        <li><strong>7</strong><span>movimentos, cada um com critério de saída</span></li>
+        <li><strong>15</strong><span>arquétipos de página + 12 perfis de direção</span></li>
+        <li><strong>3</strong><span>gates executáveis por entrega</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section" id="galeria" aria-labelledby="galeria-title">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <p class="kicker">01 · galeria</p>
+          <h2 id="galeria-title">A prova está nos artefatos, não nas promessas.</h2>
+        </div>
+        <p>Cada caso é autocontido e passou pelos gates estáticos. Abra, compare, rompa.</p>
+      </div>
+
+      <div class="gallery">
+        <a class="tile tile--lead" href="skills/qilo-design/examples/casa-amora.html">
+          <div class="tile__frame"><img src="skills/qilo-design/examples/shots/casa-amora.png" alt="Captura da landing page da Casa Amora: hero editorial com título grande em serifa e arco terracota" loading="lazy" width="1600" height="900"><span class="tile__badge">calibração forte</span></div>
+          <div class="tile__body">
+            <h3>Casa Amora · cafeteria em Natal</h3>
+            <p>“Sol na xícara, sal no ar.” Direção editorial assimétrica, menu como conteúdo, dark mode re-derivado.</p>
+          </div>
+          <div class="tile__gates">
+            <span class="leg leg--ok">0 críticos</span>
+            <span class="leg">rubrica 95</span>
+            <span class="leg">craft 93</span>
+          </div>
+          <span class="tile__cta">abrir página →</span>
+        </a>
+
+        <a class="tile" href="skills/qilo-design/examples/before-after.html">
+          <div class="tile__frame"><img src="skills/qilo-design/examples/shots/before-after.png" alt="Captura da página de calibração comparando a versão genérica e a versão editorial" loading="lazy" width="1600" height="900"><span class="tile__badge">treino</span></div>
+          <div class="tile__body">
+            <h3>Antes / depois</h3>
+            <p>O mesmo brief em dois níveis, com diagnóstico linha a linha.</p>
+          </div>
+          <div class="tile__gates"><span class="leg leg--ok">0 críticos</span><span class="leg">craft 91</span></div>
+          <span class="tile__cta">comparar →</span>
+        </a>
+
+        <a class="tile tile--wide" href="assets/shots/gallery.png">
+          <div class="tile__frame" style="aspect-ratio: 16 / 10.4;">
+            <img src="assets/shots/gallery.png" alt="Captura da galeria QILO: hero com manchete grande, anel de abertura e dois cartões de exemplo" loading="lazy" width="1600" height="1040">
+            <span class="tile__badge">a própria galeria</span>
+          </div>
+          <div class="tile__body">
+            <h3>Meta: a skill documentando a si mesma</h3>
+            <p>Esta página é um artefato produzido sob a direção “Midnight Instrument” — tokens, gates e tipografia da própria skill.</p>
+          </div>
+          <div class="tile__gates"><span class="leg leg--ok">0 críticos</span><span class="leg">craft 95.6</span><span class="leg">rubrica 94</span></div>
+          <span class="tile__cta">abrir captura →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sistema" aria-labelledby="sistema-title">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <p class="kicker">02 · o loop</p>
+          <h2 id="sistema-title">Sete movimentos. Nenhum atalho.</h2>
+        </div>
+        <p>O que separa a QILO de um prompt grande: cada passo exige um artefato antes de liberar o próximo.</p>
+      </div>
+      <div class="moves">
+        <div class="move"><span class="move__n">00</span><h3>BREAK — reconstruir o brief</h3><span class="move__exit">objeto · público · trabalho</span><p>Extrai o que importa e decide o que falta — sem perguntar em prompt vago.</p></div>
+        <div class="move"><span class="move__n">01</span><h3>THESIS — uma tese, um movimento ousado</h3><span class="move__exit">tese + vetor de 5 eixos</span><p>Uma frase que funde conceito, emoção e a ideia que ninguém esperava.</p></div>
+        <div class="move"><span class="move__n">02</span><h3>SYSTEM — tokens antes de componentes</h3><span class="move__exit">token layer sem mágica</span><p>Tipo, cor, espaço, forma, movimento — tudo derivado da tese.</p></div>
+        <div class="move"><span class="move__n">03</span><h3>COMPOSITION — gramática de layout</h3><span class="move__exit">wireframe nomeado</span><p>Uma gramática domina; o grid quebra exatamente uma vez.</p></div>
+        <div class="move"><span class="move__n">04</span><h3>BUILD — semântica e estados</h3><span class="move__exit">artefato funcional</span><p>Responsivo 360→1920, todos os estados, três assinaturas no máximo.</p></div>
+        <div class="move"><span class="move__n">05</span><h3>ASCEND — a camada sênior</h3><span class="move__exit">6 testes · deletar 10%</span><p>Semice, cinza, polegar, zoom, estranho, segundo olhar — e cortar.</p></div>
+        <div class="move"><span class="move__n">06</span><h3>AUDIT — provar, não afirmar</h3><span class="move__exit">0 críticos · ≥90 rubrica</span><p>slopscan, craft_check e a rubrica de 100 pontos, nessa ordem.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gates" aria-labelledby="gates-title">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <p class="kicker">03 · verificação</p>
+          <h2 id="gates-title">O que outras skills opinam, a QILO mede.</h2>
+        </div>
+        <p>Três ferramentas determinísticas, sem dependências, rodando em CI.</p>
+      </div>
+      <div class="layers">
+        <div class="layer"><h3>slopscan</h3><p><b>Anti-slop.</b> Detecta o repertório do design padrão de IA: gradiente roxo como ideia, emoji como ícone, lorem, <code>transition: all</code>, foco removido, três cards iguais.</p><p>Exit 1 com qualquer defeito crítico. 7 críticos no fixture de teste.</p></div>
+        <div class="layer"><h3>craft_check</h3><p><b>Índice 0–100.</b> Arquitetura de tokens, escala tipográfica, estados, foco, reduced-motion, responsivo, semântica, metadados.</p><p>Separa o pior caso (16) do template (100) com margem larga.</p></div>
+        <div class="layer"><h3>theme.py</h3><p><b>Cor com matemática.</b> Gera paletas OKLCH e <em>corrige automaticamente</em> qualquer par que falhe no WCAG AA.</p><p>11 mundos × 2 modos, todos passando AA por teste de propriedade.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="quick-title">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <p class="kicker">04 · começar</p>
+          <h2 id="quick-title">Instale em uma pasta, rode em um comando.</h2>
+        </div>
+      </div>
+      <div class="quick">
+        <div class="stack">
+          <h3>1 · clone e instale</h3>
+          <div class="code"><pre><span class="c"># Claude Code (projeto)</span>
+git clone https://github.com/Eliene-byte/QILO-UI.git
+mkdir -p .claude/skills
+cp -r QILO-UI/skills/qilo-design .claude/skills/</pre></div>
+          <h3>2 · verifique</h3>
+          <div class="code"><pre>python3 skills/qilo-design/scripts/validate_skill.py
+<span class="a">→ result: PASS</span></pre></div>
+          <p class="muted" style="font-size: var(--t--1);">Codex, Cursor, Gemini e claude.ai em <a href="INSTALL.md">INSTALL.md</a>.</p>
+        </div>
+        <div class="stack">
+          <h3>3 · experimente as ferramentas</h3>
+          <div class="code"><pre><span class="c"># paleta com contraste garantido</span>
+python3 scripts/theme.py build --world terracotta-sun --mode dark
+
+<span class="c"># auditoria de um HTML</span>
+python3 scripts/slopscan.py site.html --strict
+python3 scripts/craft_check.py site.html
+
+<span class="c"># o pior caso, detectado</span>
+python3 scripts/slopscan.py scripts/tests/slop-fixture.html --strict
+
+<span class="c"># 19 testes de regressão</span>
+python3 -m unittest discover -s scripts/tests -v</pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final" aria-labelledby="final-title">
+    <div class="container">
+      <div>
+        <p class="kicker">05 · próximo</p>
+        <h2 id="final-title">A melhor skill de design é a que prova que é.</h2>
+        <p>Trinta evals A/B cega. Fixtures que precisam falhar. Um gate que não negocia. É assim que se separa opinião de engenharia.</p>
+      </div>
+      <div>
+        <a class="btn" href="skills/qilo-design/evals/prompts.md">Ver as evals</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>QILO Design · MIT · <a href="https://github.com/Eliene-byte/QILO-UI">github.com/Eliene-byte/QILO-UI</a></p>
+    <p><a href="skills/qilo-design/SKILL.md">SKILL.md</a> · <a href="INSTALL.md">Instalação</a></p>
+  </div>
+</footer>
+
+<script>
+// Progressive enhancement only: active nav state on scroll.
+(() => {
+  const links = document.querySelectorAll('.nav a[href^="#"]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const map = new Map();
+  links.forEach((link) => {
+    const section = document.querySelector(link.getAttribute('href'));
+    if (section) map.set(section, link);
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const link = map.get(entry.target);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach((item) => item.removeAttribute('aria-current'));
+        link.setAttribute('aria-current', 'true');
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  map.forEach((_, section) => observer.observe(section));
+})();
+</script>
+</body>
+</html>

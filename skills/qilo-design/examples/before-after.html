@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibração QILO · o mesmo brief, dois níveis</title>
+<meta name="description" content="Duas versões do mesmo brief de landing page: o padrão genérico e a direção editorial. Use como regime de treino visual da skill.">
+<meta property="og:title" content="Calibração QILO · o mesmo brief, dois níveis">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23C6F24E'/%3E%3C/svg%3E">
+<style>
+/* =====================================================================
+   CALIBRATION PAGE — not a deliverable, a training instrument.
+   Left: the competent-but-generic default (scores ~62).
+   Right: the ownable direction "O Livro-Razão" (scores ~93).
+   Same copy, different judgment. Read the annotations, not the pixels.
+   ===================================================================== */
+:root {
+  --bg: #111111;
+  --surface: #191919;
+  --sunken: #0b0b0b;
+  --border: #2e2e2e;
+  --ink: #F1EFEA;
+  --muted: #A19E97;
+  --faint: #6E6B65;
+  --accent: #C6F24E;
+  --accent-ink: #111111;
+  --focus: #C6F24E;
+  --danger: #ED8C81;
+  --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
+  --text--2: .6875rem;
+  --text--1: .8125rem;
+  --text-1: clamp(1rem, .95rem + .25vw, 1.125rem);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg) ; color: var(--ink);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
+  background-image: radial-gradient(circle at 15% 0%, #1a1a1a 0%, transparent 45%);
+}
+h1, h2, h3, p, figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; top: -100%; left: 1rem; background: var(--accent); color: var(--accent-ink); padding: .75rem 1rem; z-index: 10; }
+.skip:focus-visible { top: 1rem; }
+.container { width: min(100% - 2.5rem, 1280px); margin-inline: auto; }
+
+.masthead { padding-block: var(--space-8) var(--space-6); border-bottom: 1px solid var(--border); }
+.masthead__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.kicker { font-family: var(--font-mono); font-size: var(--text--1); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.masthead h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); line-height: .98; letter-spacing: -.02em; max-width: 20ch; margin-top: var(--space-4); }
+.masthead p { color: var(--muted); font-size: var(--text-1); max-width: 56ch; margin-top: var(--space-4); }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-6); padding-block: var(--space-4); font-family: var(--font-mono); font-size: var(--text--1); letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--border); }
+.legend b { color: var(--ink); font-weight: 500; }
+
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+.panel { background: var(--bg); padding: var(--space-8) clamp(1rem, 3vw, 2.5rem) var(--space-12); min-width: 0; }
+.panel__tag { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-mono); font-size: var(--text--1); letter-spacing: .12em; text-transform: uppercase; padding: .3125rem .625rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); margin-bottom: var(--space-6); }
+.panel--weak .panel__tag { color: var(--danger); border-color: color-mix(in oklab, var(--danger) 40%, var(--border)); }
+.panel--strong .panel__tag { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 40%, var(--border)); }
+.panel__score { margin-left: auto; font-family: var(--font-mono); font-size: var(--text--1); color: var(--faint); }
+
+/* ---------- WEAK: the default we train against ---------- */
+.weak-sim {
+  border-radius: 14px; padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: linear-gradient(180deg, #1e1e2e 0%, #141420 100%);
+  border: 1px solid #33334d;
+  font-family: var(--font-body);
+}
+.weak-sim .badge { display: inline-block; font-size: var(--text--2); padding: .25rem .625rem; border-radius: 999px; background: linear-gradient(90deg, #7c3aed, #a855f7); color: #fff; margin-bottom: 1.25rem; }
+.weak-sim h2 { font-size: 1.75rem; line-height: 1.25; font-weight: 600; text-align: center; background: linear-gradient(90deg, #a78bfa, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: .75rem; }
+.weak-sim .sub { text-align: center; color: #8b8b9e; font-size: var(--text--1); max-width: 40ch; margin: 0 auto 1.5rem; }
+.weak-sim .ctas { display: flex; justify-content: center; gap: .75rem; margin-bottom: 2rem; }
+.weak-sim .pill { padding: .625rem 1.125rem; border-radius: 8px; font-size: var(--text--1); }
+.weak-sim .pill--solid { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; }
+.weak-sim .pill--ghost { border: 1px solid #4c4c6a; color: #c7c7dd; }
+.weak-sim .tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.weak-sim .feature { background: #1c1c2b; border: 1px solid #3a3a52; border-radius: 10px; padding: 1rem; text-align: center; }
+.weak-sim .feature span { font-size: 1.5rem; display: block; margin-bottom: .5rem; }
+.weak-sim .feature h3 { font-size: var(--text--1); font-weight: 600; color: #e6e6f2; margin-bottom: .375rem; }
+.weak-sim .feature p { font-size: var(--text--1); color: #7e7e95; line-height: 1.5; }
+
+/* ---------- STRONG: the direction we train toward ---------- */
+.strong-sim {
+  border-radius: 14px; overflow: hidden;
+  background: #F5F1E8; color: #17150F;
+  border: 1px solid #d9d2c3;
+  font-family: var(--font-body);
+}
+.strong-sim__bar { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1.25rem; border-bottom: 1px solid #ddd5c6; font-family: var(--font-mono); font-size: var(--text--1); letter-spacing: .1em; text-transform: uppercase; }
+.strong-sim__bar b { font-family: var(--font-display); font-size: var(--text-0); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.strong-sim__hero { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 1.25rem; padding: 1.25rem; align-items: end; }
+.strong-sim h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1rem + 2.2vw, 2.5rem); line-height: 1; letter-spacing: -.02em; max-width: 14ch; }
+.strong-sim h2 em { font-style: italic; color: #6E1E23; }
+.strong-sim .sub { font-size: var(--text--1); color: #5d574d; max-width: 34ch; margin-top: .625rem; }
+.strong-sim .cta-row { display: flex; align-items: center; gap: .875rem; margin-top: .875rem; }
+.strong-sim .btn-real { background: #6E1E23; color: #F5F1E8; font-size: var(--text--2); padding: .5rem .875rem; border-radius: 3px; text-decoration: none; transition: background-color .16s linear; }
+.strong-sim .btn-real:hover { background: #57171b; }
+.strong-sim .link-real { font-family: var(--font-mono); font-size: var(--text--1); color: #6E1E23; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; transition: color .16s linear; }
+.strong-sim .link-real:hover { color: #451216; }
+.strong-sim .ledger { border-top: 1px solid #c9c1b1; }
+.strong-sim .ledger__head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: var(--text--2); letter-spacing: .12em; text-transform: uppercase; color: #6f685c; padding: .5rem 0 .375rem; }
+.strong-sim .row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: .5rem; align-items: baseline; padding: .4375rem 0; border-top: 1px solid #ddd5c6; font-size: var(--text--2); }
+.strong-sim .row:first-child { border-top: 0; }
+.strong-sim .row span:first-child { font-family: var(--font-mono); font-size: var(--text--1); color: #6f685c; }
+.strong-sim .row span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.strong-sim .row--accent span:last-child { color: #6E1E23; }
+.strong-sim .navchap { display: flex; gap: .75rem; font-family: var(--font-mono); font-size: var(--text--1); letter-spacing: .08em; text-transform: uppercase; color: #6f685c; }
+
+/* ---------- annotations ---------- */
+.notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--border); }
+.note { background: var(--bg); padding: var(--space-8) clamp(1rem, 3vw, 2.5rem); }
+.note h3 { font-family: var(--font-mono); font-size: var(--text--1); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--space-4); font-weight: 500; }
+.note ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.note li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: .75rem; font-size: var(--text--1); line-height: 1.55; }
+.note li code { font-family: var(--font-mono); font-size: var(--text--1); color: var(--faint); padding-top: .0625rem; }
+.note--weak li b { color: var(--danger); font-weight: 500; }
+.note--strong li b { color: var(--accent); font-weight: 500; }
+.note p { font-size: var(--text--1); color: var(--muted); }
+
+.verdict { padding-block: var(--space-12); border-top: 1px solid var(--border); }
+.verdict__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+.verdict h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 400; letter-spacing: -.01em; line-height: 1.05; margin-bottom: var(--space-4); }
+.verdict p, .verdict li { font-size: var(--text--1); color: var(--muted); }
+.verdict ul { margin: var(--space-3) 0 0; padding-left: 1.1rem; display: grid; gap: .375rem; }
+.verdict li::marker { color: var(--accent); }
+
+footer { border-top: 1px solid var(--border); padding-block: var(--space-8); color: var(--faint); font-size: var(--text--1); font-family: var(--font-mono); }
+
+@media (max-width: 860px) {
+  .compare, .notes, .verdict__grid { grid-template-columns: 1fr; }
+  .strong-sim__hero { grid-template-columns: 1fr; }
+  .strong-sim .ledger { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<!-- qilo-demo-intentional: A1a, A1b, B8, E5b, E1, I3 — the weak panel is a deliberate anti-pattern for calibration -->
+<a class="skip" href="#compare">Ir para a comparação</a>
+
+<header class="masthead">
+  <div class="container">
+    <p class="kicker">QILO · calibração de julgamento visual</p>
+    <h1>O mesmo brief, dois níveis de engenharia.</h1>
+    <p>Brief: <em>“landing page para o Atlas, app de finanças pessoais para freelancers brasileiros”</em> — dez palavras, nenhuma direção de arte. A skill decide tudo. Compare o que o padrão entrega com o que a senioridade entrega.</p>
+    <div class="legend" style="margin-top: 2rem; border-top: 1px solid var(--border);">
+      <span>direção <b>editorial × ledger</b></span>
+      <span>voz <b>serif de autoridade + mono de precisão</b></span>
+      <span>mundo <b>bone + oxblood</b></span>
+      <span>assinatura <b>o razão como herói</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="container compare" id="compare" aria-label="Comparação lado a lado">
+    <div class="panel panel--weak">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span class="panel__tag">padrão genérico</span>
+        <span class="panel__score">rubrica 62/100 · 0 ideia própria</span>
+      </div>
+      <div class="weak-sim" aria-label="Versão genérica: hero centralizado com gradiente roxo, três cards iguais com emoji">
+        <span class="badge">🚀 Novo</span>
+        <h2>Controle suas finanças com inteligência</h2>
+        <p class="sub">Transforme seu futuro com soluções inovadoras e tecnologia de ponta.</p>
+        <div class="ctas">
+          <span class="pill pill--solid">Começar agora</span>
+          <span class="pill pill--ghost">Saiba mais</span>
+        </div>
+        <div class="tri">
+          <div class="feature"><span>📊</span><h3>Analytics</h3><p>Lorem ipsum dolor sit amet.</p></div>
+          <div class="feature"><span>💰</span><h3>Financeiro</h3><p>Dolor sit amet consectetur.</p></div>
+          <div class="feature"><span>🔒</span><h3>Segurança</h3><p>Adipiscing elit sed do.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel panel--strong">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span class="panel__tag">direção própria</span>
+        <span class="panel__score">rubrica 93/100 · mecanismo visível</span>
+      </div>
+      <div class="strong-sim" aria-label="Versão editorial: hero assimétrico, razão financeiro como conteúdo principal, serif oxblood">
+        <div class="strong-sim__bar">
+          <b>Atlas</b>
+          <nav class="navchap" aria-label="Capítulos"><span>01 Produto</span><span>02 Preço</span><span>03 Diário</span></nav>
+        </div>
+        <div class="strong-sim__hero">
+          <div>
+            <h2>Seu dinheiro, com <em>horário de chegada.</em></h2>
+            <p class="sub">O Atlas separa seu imposto, sua reserva e seu salário na mesma tarde em que o PIX cai.</p>
+            <div class="cta-row">
+              <a class="btn-real" href="#diario-exemplo">Abrir meu primeiro diário</a>
+              <a class="link-real" href="#diario-exemplo">ver um diário de exemplo →</a>
+            </div>
+          </div>
+          <div>
+            <div class="ledger" id="diario-exemplo">
+              <div class="ledger__head"><span>14 nov · terça</span><span>hoje</span></div>
+              <div class="row"><span>PF-01</span><span>Cliente Vertex</span><span>+ R$ 4.200,00</span></div>
+              <div class="row"><span>PF-02</span><span>Imposto separado</span><span>− R$ 588,00</span></div>
+              <div class="row"><span>PF-03</span><span>Reserva de segurança</span><span>R$ 9.640,00</span></div>
+              <div class="row row--accent"><span>PF-04</span><span>Seu salário do mês</span><span>R$ 3.612,00</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container notes" style="margin-top: 0;" aria-label="Diagnóstico">
+    <div class="note note--weak">
+      <h3>Diagnóstico · padrão</h3>
+      <ul>
+        <li><code>A1</code><span><b>Gradiente roxo no texto</b> — o visual “sou uma startup”, sem relação com o problema.</span></li>
+        <li><code>D5</code><span><b>Tudo centralizado</b> — título, sub, CTAs; nenhum lado carrega a ideia.</span></li>
+        <li><code>D3</code><span><b>Três cards iguais</b> com emoji: a estrutura inteira é filler.</span></li>
+        <li><code>I2</code><span><b>Copy genérica</b> — “transforme seu futuro” não diz nada sobre renda irregular.</span></li>
+        <li><code>F1</code><span><b>Zero sistema</b> — sem tokens, sem estados, sem motivo para lembrar.</span></li>
+      </ul>
+    </div>
+    <div class="note note--strong">
+      <h3>Decisões · direção própria</h3>
+      <ul>
+        <li><code>tese</code><span><b>O app como livro-razão</b> — o herói é o produto funcionando, não um slogan.</span></li>
+        <li><code>tipo</code><span><b>Serif de autoridade + mono tabular</b> — números alinhados contam a história.</span></li>
+        <li><code>cor</code><span><b>Oxblood sobre bone</b> — tinta de contador, não o azul/roxo da categoria.</span></li>
+        <li><code>copy</code><span><b>“Horário de chegada”</b> — concretude sobre a renda irregular do freelancer.</span></li>
+        <li><code>prova</code><span><b>Um número específico</b> (PF-03 · R$ 9.640) em vez de barra de logos.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="verdict">
+    <div class="container">
+      <div class="verdict__grid">
+        <div>
+          <h2>O que separa os dois</h2>
+          <p>Não é o capricho dos pixels — é a <b style="color: var(--ink)">presença de uma ideia</b> que a execução prova em cada seção. A versão fraca executa um template com correção; a forte executa uma tese com disciplina.</p>
+        </div>
+        <div>
+          <h2>Os três testes</h2>
+          <ul>
+            <li><b>Troca:</b> cubra o logo. O padrão serve para qualquer app; o razão, só para o Atlas.</li>
+            <li><b>Olhar apertado:</b> o razão tem uma massa focal; o padrão tem três focos empatados.</li>
+            <li><b>Estranho:</b> “que estúdio fez isso?” versus “qual template é esse?”.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Regra de treino</h2>
+          <p>Releia esta página antes do <b style="color: var(--ink)">M5 · ASCEND</b>. Se o que você acabou de construir parece com o painel esquerdo, a resposta não é mais decoração — é voltar ao M1 e mudar a tese.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">QILO design skill · exemplo de calibração · os dois painéis passam pelo mesmo gate estático; a diferença é onde nenhum script alcança — o julgamento.</div>
+</footer>
+</body>
+</html>
