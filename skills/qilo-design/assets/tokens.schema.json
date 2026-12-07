@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Eliene-byte/QILO-UI/skills/qilo-design/assets/tokens.schema.json",
+  "title": "QILO Design Tokens",
+  "description": "Stack-independent design-token contract. Every QILO deliverable can be expressed against this schema: code, design specs, or handoff documents. Colors are hex strings derived from OKLCH; every contrast pair must be verified (scripts/theme.py check).",
+  "type": "object",
+  "required": ["color", "typography", "space"],
+  "additionalProperties": false,
+  "properties": {
+    "$comment": {
+      "type": "string",
+      "description": "Optional note: thesis, world preset, direction vector."
+    },
+    "meta": {
+      "type": "object",
+      "required": ["name", "thesis", "world"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "thesis": {
+          "type": "string",
+          "minLength": 20,
+          "description": "One sentence fusing concept + emotion + the single bold move."
+        },
+        "world": {
+          "type": "string",
+          "description": "Palette world preset, e.g. quiet-bone, oxblood-bone, acid-pop."
+        },
+        "profile": {
+          "type": "string",
+          "description": "Art-direction profile, e.g. editorial-asymmetric, swiss-rational, gallery-aperture."
+        },
+        "mode": { "type": "string", "enum": ["light", "dark"] },
+        "signatures": {
+          "type": "array",
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 3 },
+          "description": "Max three signature details; each must repeat at least three times."
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": ["roles", "continuity"],
+      "additionalProperties": false,
+      "properties": {
+        "roles": {
+          "type": "object",
+          "required": ["bg", "surface", "ink", "accent", "accentInk", "focus"],
+          "additionalProperties": false,
+          "properties": {
+            "bg": { "$ref": "#/definitions/colorValue" },
+            "surface": { "$ref": "#/definitions/colorValue" },
+            "sunken": { "$ref": "#/definitions/colorValue" },
+            "border": { "$ref": "#/definitions/colorValue" },
+            "ink": { "$ref": "#/definitions/colorValue" },
+            "muted": { "$ref": "#/definitions/colorValue" },
+            "faint": { "$ref": "#/definitions/colorValue" },
+            "accent": { "$ref": "#/definitions/colorValue" },
+            "accentHover": { "$ref": "#/definitions/colorValue" },
+            "accentInk": { "$ref": "#/definitions/colorValue" },
+            "focus": { "$ref": "#/definitions/colorValue" },
+            "success": { "$ref": "#/definitions/colorValue" },
+            "warn": { "$ref": "#/definitions/colorValue" },
+            "danger": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "continuity": {
+          "type": "array",
+          "description": "Verified contrast pairs. theme.py check produces this array.",
+          "items": {
+            "type": "object",
+            "required": ["pair", "fg", "bg", "ratio", "minimum", "pass"],
+            "additionalProperties": false,
+            "properties": {
+              "pair": { "type": "string" },
+              "fg": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+              "bg": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+              "ratio": { "type": "number", "minimum": 1, "maximum": 21 },
+              "minimum": { "type": "number", "minimum": 3, "maximum": 7 },
+              "pass": { "type": "boolean" }
+            }
+          }
+        },
+        "accentAreaBudget": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2,
+          "description": "Share of visible area allowed to the accent. Default 0.10."
+        },
+        "darkModeStrategy": {
+          "type": "string",
+          "enum": ["re-derived", "adaptive", "single-mode"],
+          "description": "Never 'inverted'. Dark surfaces are re-derived from the brand hue."
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["families", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "families": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["role", "stack"],
+            "additionalProperties": false,
+            "properties": {
+              "role": { "type": "string", "enum": ["display", "body", "mono"] },
+              "stack": { "type": "string", "description": "Full CSS font stack with real fallbacks." },
+              "source": { "type": "string", "description": "Google Fonts, local, system, brand." },
+              "weights": {
+                "type": "array",
+                "maxItems": 4,
+                "items": { "type": "integer", "minimum": 100, "maximum": 900 }
+              }
+            }
+          }
+        },
+        "scale": {
+          "type": "object",
+          "required": ["ratio", "steps"],
+          "additionalProperties": false,
+          "properties": {
+            "ratio": { "type": "number", "minimum": 1.15, "maximum": 1.6 },
+            "steps": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": ["name", "size"],
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "type": "string" },
+                  "size": { "type": "string", "description": "clamp() expression or px/rem value." },
+                  "lineHeight": { "type": "number", "minimum": 0.9, "maximum": 1.8 },
+                  "tracking": { "type": "number", "minimum": -0.06, "maximum": 0.2 },
+                  "weight": { "type": "integer", "minimum": 100, "maximum": 900 }
+                }
+              }
+            }
+          }
+        },
+        "measure": { "type": "string", "description": "Body measure target, e.g. '60-75ch'." }
+      }
+    },
+    "space": {
+      "type": "object",
+      "required": ["base", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "base": { "type": "integer", "enum": [4, 8] },
+        "steps": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 9,
+          "items": {
+            "type": "object",
+            "required": ["name", "px"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "px": { "type": "integer", "minimum": 2, "maximum": 256 }
+            }
+          }
+        },
+        "proximityLaw": {
+          "type": "number",
+          "description": "Minimum ratio between group gaps and within-group gaps. Default 1.5.",
+          "minimum": 1.2,
+          "maximum": 3
+        },
+        "sectionRhythm": { "type": "string", "description": "e.g. '96-160px desktop / 56-80px mobile'." }
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "type": "string",
+          "enum": ["editorial-paper", "soft-product", "brutal-hard", "luxury-aperture", "playful-pill"]
+        },
+        "radius": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "borders": { "type": "string", "description": "One border language: hairline, hard rules, keylines…" },
+        "shadows": {
+          "type": "array",
+          "maxItems": 3,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "signature": {
+          "type": "string",
+          "enum": ["still-considered", "editorial-reveal", "kinetic-type", "tactile-product", "data-calm", "gallery-drift"]
+        },
+        "durations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fast": { "type": "string", "description": "e.g. '140ms'" },
+            "base": { "type": "string" },
+            "reveal": { "type": "string" }
+          }
+        },
+        "easings": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "description": "cubic-bezier(...) value" }
+        },
+        "reducedMotion": { "type": "string", "description": "The concrete reduced alternative." }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "container": { "type": "string", "description": "e.g. 'min(100% - 40px, 1200px)'" },
+        "grid": { "type": "string", "description": "e.g. '12-col, 24px gutter'" },
+        "breakpoints": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 320, "maximum": 2560 }
+        },
+        "composition": {
+          "type": "string",
+          "description": "Chosen composition system, e.g. 'asymmetric 7/5'."
+        }
+      }
+    }
+  },
+  "definitions": {
+    "colorValue": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+      "description": "Hex derived from OKLCH. Document the OKLCH value in a comment where possible."
+    }
+  }
+}

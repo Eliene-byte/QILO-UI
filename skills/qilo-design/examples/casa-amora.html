@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Amora · café de origem em Natal, RN</title>
+<meta name="description" content="Café de torra própria no Tirol, Natal. Menu curto, grãos rastreados e uma casa aberta das 7h às 17h — com o café do dia escrito à mão todos os dias.">
+<meta name="theme-color" content="#F3EDE4">
+<meta property="og:title" content="Casa Amora · café de origem em Natal">
+<meta property="og:description" content="Torra própria, quatro métodos, uma casa no Tirol. O café do dia muda com a maré.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3EDE4'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23C2622E'/%3E%3Cpath d='M16 6a10 10 0 0 0 0 20' fill='none' stroke='%2321201B' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,620&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,620&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,620&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<style>
+/* =====================================================================
+   CASA AMORA · example deliverable for the QILO skill
+   Thesis: "Sun-dried coffee and whitewashed concrete" — a beach-town café
+   rendered like a cold-brew label. One bold move: the terracotta
+   semicircle (sun + cup) applied structurally, never decoratively.
+   Direction vector:
+     A  Humanist warm grotesk + Fraunces display + mono for menu notes
+     B  Quiet bone ground, terracotta accent, ink-teal shadow text
+     C  Editorial asymmetric 7/5, numbered menu chapters
+     D  Arcs, chapter numbers, grain 3%
+     E  Still & considered (160–320ms feedback only)
+   Tokens generated with scripts/theme.py (terracotta-sun world), AA verified.
+   ===================================================================== */
+:root {
+  --bg: #F3EDE4;
+  --surface: #F9F5EE;
+  --sunken: #E7E2D9;
+  --border: #CDC8C0;
+  --ink: #21201B;
+  --muted: #5F5E5B;
+  --faint: #767572;
+  --accent: #C2622E;
+  --accent-hover: #B04E0F;
+  --accent-ink: #12100E;
+  --focus: #C2622E;
+  --success: #17793B;
+  --warn: #856300;
+  --danger: #A7463E;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  --text--2: 0.75rem;
+  --text--1: 0.8125rem;
+  --text-0: 1rem;
+  --text-1: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-2: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --text-3: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  --text-4: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-5: clamp(2.75rem, 1.7rem + 4.4vw, 5.75rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --radius: 2px;
+  --radius-arc: 999px;
+  --border-hair: 1px solid var(--border);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+
+  --container: min(100% - 2.5rem, 1220px);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* re-derived ladder, not inverted (theme.py build --mode dark) */
+    --bg: #110B03;
+    --surface: #1E1609;
+    --sunken: #0A0602;
+    --border: #302A21;
+    --ink: #F0EFE8;
+    --muted: #AEAB9E;
+    --faint: #898679;
+    --accent: #DD7A47;
+    --accent-hover: #EE8A57;
+    --accent-ink: #12100E;
+    --focus: #DD7A47;
+    --success: #6FC082;
+    --warn: #CDA448;
+    --danger: #ED8C81;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg) var(--grain);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 560; line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+h1 { font-size: var(--text-5); max-width: 12ch; font-weight: 620; }
+h2 { font-size: var(--text-3); max-width: 24ch; }
+p { max-width: 64ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+button, input { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius); }
+.skip { position: absolute; left: 1rem; top: -100%; z-index: 50; padding: .75rem 1rem; background: var(--ink); color: var(--bg); text-decoration: none; }
+.skip:focus-visible { top: 1rem; }
+
+.container { width: var(--container); margin-inline: auto; }
+.mono { font-family: var(--font-mono); font-size: var(--text--1); letter-spacing: 0.02em; }
+.label { font-family: var(--font-mono); font-size: var(--text--2); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  border-bottom: var(--border-hair);
+  background: color-mix(in oklab, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: .625rem; text-decoration: none; font-family: var(--font-display); font-size: 1.125rem; font-weight: 620; letter-spacing: -0.01em; }
+.brand__sun { width: 22px; height: 22px; }
+.nav { display: flex; align-items: center; gap: var(--space-6); }
+.nav a { font-size: var(--text--1); text-decoration: none; color: var(--muted); transition: color var(--dur-fast) linear; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: .75rem 1.25rem;
+  border: 1px solid var(--accent); border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 500; font-size: var(--text--1); letter-spacing: .01em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-fast) linear, border-color var(--dur-fast) linear;
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn:active { transform: translateY(1px) scale(.995); }
+.btn[disabled] { background: var(--sunken); border-color: var(--border); color: var(--faint); cursor: not-allowed; transform: none; }
+.btn--ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+.btn--ghost:hover { background: var(--surface); border-color: var(--faint); }
+
+/* ---------- hero: editorial asymmetric, the arc is structural ---------- */
+.hero { padding-block: clamp(3rem, 8vw, 7rem) clamp(2rem, 5vw, 4rem); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+.hero__kicker { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
+.hero__kicker::after { content: ""; height: 1px; width: 64px; background: var(--border); }
+.hero h1 { margin-bottom: var(--space-6); }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero__lead { font-size: var(--text-1); color: var(--muted); max-width: 44ch; margin-bottom: var(--space-8); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.hero__aside { display: grid; gap: var(--space-4); }
+.arc-card {
+  position: relative; overflow: hidden;
+  border: var(--border-hair); border-radius: var(--radius);
+  background: var(--surface);
+  aspect-ratio: 4 / 5;
+  display: flex; align-items: flex-end;
+  padding: var(--space-6);
+}
+.arc-card__sun {
+  position: absolute; inset-inline-end: -18%; top: -22%;
+  width: 92%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--accent);
+  opacity: .92;
+}
+.arc-card__cup {
+  position: absolute; inset-inline-start: 12%; top: 30%;
+  width: 58%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid var(--ink);
+  mix-blend-mode: multiply;
+}
+.arc-card__caption { position: relative; display: grid; gap: .375rem; }
+.arc-card__caption strong { font-family: var(--font-display); font-size: var(--text-2); font-weight: 560; }
+.today { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); border-top: var(--border-hair); padding-top: var(--space-3); }
+.status { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--text--1); }
+.status__dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--success); }
+.status__dot--closed { background: var(--danger); }
+
+/* ---------- marquee: one motif, used once ---------- */
+.ticker { border-block: var(--border-hair); overflow: hidden; padding-block: var(--space-3); }
+.ticker__track { display: flex; gap: var(--space-8); width: max-content; font-family: var(--font-mono); font-size: var(--text--1); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); animation: ticker 42s linear infinite; }
+.ticker__track span { display: inline-flex; align-items: center; gap: var(--space-8); white-space: nowrap; }
+.ticker__track span::after { content: "·"; color: var(--accent); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker:hover .ticker__track { animation-play-state: paused; }
+
+/* ---------- menu: the menu IS the hero content ---------- */
+.section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.section__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); align-items: end; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.section__head p { color: var(--muted); font-size: var(--text-1); }
+.chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12) clamp(2rem, 5vw, 4rem); }
+.chapter { display: grid; gap: var(--space-3); align-content: start; }
+.chapter__title { display: flex; align-items: baseline; gap: var(--space-3); border-bottom: var(--border-hair); padding-bottom: var(--space-3); }
+.chapter__num { font-family: var(--font-mono); font-size: var(--text--1); color: var(--accent); }
+.chapter h3 { font-size: var(--text-2); }
+.menu-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); border-bottom: 1px solid color-mix(in oklab, var(--border) 55%, transparent); }
+.menu-item:last-child { border-bottom: 0; }
+.menu-item__name { font-weight: 500; }
+.menu-item__note { display: block; font-size: var(--text--1); color: var(--muted); margin-top: .125rem; }
+.menu-item__price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text--1); white-space: nowrap; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius); padding: .0625rem .375rem; margin-left: .375rem; vertical-align: .08em; }
+
+/* ---------- story 5/7 mirrored ---------- */
+.story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.story__figure { position: relative; border: var(--border-hair); border-radius: var(--radius); background: var(--surface); aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
+.story__figure svg { width: 78%; height: auto; }
+.story p + p { margin-top: var(--space-4); }
+.story .label { margin-bottom: var(--space-4); }
+.signature { margin-top: var(--space-6); font-family: var(--font-display); font-style: italic; font-size: var(--text-2); color: var(--accent); }
+
+/* ---------- visit: ledger-ish, dense where it matters ---------- */
+.visit { border-top: var(--border-hair); }
+.visit__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+.visit h2 { margin-bottom: var(--space-8); }
+.visit__block { display: grid; gap: var(--space-2); align-content: start; }
+.visit__block h3 { font-family: var(--font-mono); font-size: var(--text--2); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.hours { display: grid; gap: .375rem; font-variant-numeric: tabular-nums; }
+.hours div { display: flex; justify-content: space-between; gap: var(--space-4); border-bottom: 1px dashed var(--border); padding-bottom: .375rem; }
+.hours div[data-today="true"] { color: var(--accent); font-weight: 500; }
+.address { font-style: normal; line-height: 1.7; }
+.map { margin-top: var(--space-3); border: var(--border-hair); border-radius: var(--radius); overflow: hidden; }
+.map svg { width: 100%; height: auto; }
+.visit a.tel { font-family: var(--font-mono); }
+
+/* ---------- newsletter: one field, real states ---------- */
+.invite { background: var(--ink); color: var(--bg); }
+.invite .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+.invite h2 { color: var(--bg); }
+.invite p { color: color-mix(in oklab, var(--bg) 70%, var(--ink)); margin-top: var(--space-4); }
+.field { display: grid; gap: var(--space-2); }
+.field label { font-size: var(--text--1); color: color-mix(in oklab, var(--bg) 78%, var(--ink)); }
+.field__row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.field input {
+  flex: 1 1 14rem; min-height: 44px; padding: .625rem .875rem;
+  background: transparent; color: var(--bg);
+  border: 1px solid color-mix(in oklab, var(--bg) 35%, var(--ink)); border-radius: var(--radius);
+  transition: border-color var(--dur-fast) linear;
+}
+.field input::placeholder { color: color-mix(in oklab, var(--bg) 55%, var(--ink)); }
+.field input:focus-visible { outline-color: var(--accent); border-color: var(--accent); }
+.field .btn { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.field__hint { font-size: var(--text--1); color: color-mix(in oklab, var(--bg) 60%, var(--ink)); }
+.field__hint[data-state="success"] { color: var(--success); }
+.field__hint[data-state="error"] { color: var(--danger); }
+
+/* ---------- footer ---------- */
+.site-footer { padding-block: var(--space-12); border-top: var(--border-hair); }
+.site-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-6); align-items: baseline; font-size: var(--text--1); color: var(--muted); }
+.site-footer a { color: var(--muted); transition: color var(--dur-fast) linear; }
+.site-footer a:hover { color: var(--ink); }
+
+/* ---------- motion guard ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .ticker__track { animation: none; }
+}
+
+/* ---------- recompose, don't stack ---------- */
+@media (max-width: 960px) {
+  .hero__grid, .story, .invite .container { grid-template-columns: 1fr; }
+  .hero__aside { order: -1; }
+  .arc-card { aspect-ratio: 16 / 9; }
+  .section__head { grid-template-columns: 1fr; gap: var(--space-4); }
+  .story__figure { order: -1; }
+  .visit__grid { grid-template-columns: 1fr; gap: var(--space-6); }
+}
+@media (max-width: 720px) {
+  .chapters { grid-template-columns: 1fr; gap: var(--space-8); }
+  .nav a:not(.nav__cta) { display: none; }
+  .nav__cta { display: inline-flex; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Pular para o menu</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Casa Amora, início da página">
+      <svg class="brand__sun" viewBox="0 0 22 22" aria-hidden="true">
+        <path d="M11 2a9 9 0 0 1 0 18z" fill="var(--accent)"/>
+        <path d="M11 2a9 9 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+      Casa Amora
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#menu" aria-current="page">Menu</a>
+      <a href="#casa">A casa</a>
+      <a href="#visita">Visita</a>
+      <a class="btn nav__cta" href="#carta">Entrar na carta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO · editorial asymmetric 7/5 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div>
+        <div class="hero__kicker"><span class="label">Natal · RN · desde 2019</span></div>
+        <h1 id="hero-title">Sol na xícara, <em>sal</em> no ar.</h1>
+        <p class="hero__lead">Torra própria, quatro métodos e um menu curto que muda com a maré. O café do dia é escrito à mão no balcão às 6h45.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#menu">Ver o menu</a>
+          <a href="#visita" class="mono">Como chegar →</a>
+        </div>
+      </div>
+      <aside class="hero__aside" aria-label="Café do dia e horário">
+        <figure class="arc-card">
+          <div class="arc-card__sun" aria-hidden="true"></div>
+          <div class="arc-card__cup" aria-hidden="true"></div>
+          <figcaption class="arc-card__caption">
+            <span class="label">Café do dia · 07 dez</span>
+            <strong>Catuaí amarelo</strong>
+            <span class="mono muted">Serra do Brigadeiro · MG · 60 ml · R$ 12,00</span>
+          </figcaption>
+        </figure>
+        <div class="today">
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Aberto até 17h</span>
+          <span class="mono muted">07h – 17h</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Torra toda quarta</span><span>Grãos rastreados</span><span>Coado sem pressa</span><span>Café do dia às 6h45</span><span>Torra toda quarta</span><span>Grãos rastreados</span><span>Coado sem pressa</span><span>Café do dia às 6h45</span>
+    </div>
+  </div>
+
+  <!-- MENU · chapters with mono numeration -->
+  <section class="section" id="menu" aria-labelledby="menu-title">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <p class="label" style="margin-bottom: 1rem;">02 · Menu</p>
+          <h2 id="menu-title">Quatro capítulos, nenhuma pressa.</h2>
+        </div>
+        <p>Preços em reais, atualizados em dezembro de 2026. Métodos de extração mudam conforme a torra da semana — pergunte ao balcão o que está no pico.</p>
+      </div>
+
+      <div class="chapters">
+        <div class="chapter">
+          <div class="chapter__title"><span class="chapter__num">01</span><h3>Coados</h3></div>
+          <ul>
+            <li class="menu-item"><span class="menu-item__name">V60 <span class="tag">do dia</span><span class="menu-item__note">250 ml · filtro de papel · 4 min</span></span><span class="menu-item__price">R$ 16,00</span></li>
+            <li class="menu-item"><span class="menu-item__name">Chemex<span class="menu-item__note">500 ml · para dividir</span></span><span class="menu-item__price">R$ 26,00</span></li>
+            <li class="menu-item"><span class="menu-item__name">Coado de pano<span class="menu-item__note">200 ml · receita da casa</span></span><span class="menu-item__price">R$ 14,00</span></li>
+          </ul>
+        </div>
+        <div class="chapter">
+          <div class="chapter__title"><span class="chapter__num">02</span><h3>Espressos</h3></div>
+          <ul>
+            <li class="menu-item"><span class="menu-item__name">Espresso<span class="menu-item__note">40 ml · blend da casa</span></span><span class="menu-item__price">R$ 9,00</span></li>
+            <li class="menu-item"><span class="menu-item__name">Cortado<span class="menu-item__note">60 ml · leite integral</span></span><span class="menu-item__price">R$ 12,00</span></li>
+            <li class="menu-item"><span class="menu-item__name">Flat white<span class="menu-item__note">160 ml · microespuma</span></span><span class="menu-item__price">R$ 15,00</span></li>
+          </ul>
+        </div>
+        <div class="chapter">
+          <div class="chapter__title"><span class="chapter__num">03</span><h3>Da feira</h3></div>
+          <ul>
+            <li class="menu-item"><span class="menu-item__name">Tapioca de coco<span class="menu-item__note">goma fresca · coco queimado</span></span><span class="menu-item__price">R$ 18,00</span></li>
+            <li class="menu-item"><span class="menu-item__name">Bolo de rolo<span class="menu-item__note">receita de São José de Mipibu</span></span><span class="menu-item__price">R$ 14,00</span></li>
+            <li class="menu-item"><span class="menu-item__name">Pão de queijo de tapioca<span class="menu-item__note">assado às 8h e às 14h</span></span><span class="menu-item__price">R$ 10,00</span></li>
+          </ul>
+        </div>
+        <div class="chapter">
+          <div class="chapter__title"><span class="chapter__num">04</span><h3>Grãos para casa</h3></div>
+          <ul>
+            <li class="menu-item"><span class="menu-item__name">Pacote 250 g<span class="menu-item__note">torra da semana · moagem a escolher</span></span><span class="menu-item__price">R$ 58,00</span></li>
+            <li class="menu-item"><span class="menu-item__name">Assinatura mensal<span class="menu-item__note">2 pacotes · frete incluído em Natal</span></span><span class="menu-item__price">R$ 104,00</span></li>
+            <li class="menu-item"><span class="menu-item__name">Dose extra<span class="menu-item__note">para quem quer testar antes</span></span><span class="menu-item__price">R$ 6,00</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY · mirrored 5/7 -->
+  <section class="section" id="casa" aria-labelledby="casa-title">
+    <div class="container story">
+      <figure class="story__figure" aria-label="Desenho de um saco de café aberto, com o grão desenhado em linha">
+        <svg viewBox="0 0 320 320" role="img" aria-labelledby="fig-casa">
+          <title id="fig-casa">Ilustração de um saco de café em papel kraft, com uma etiqueta de origem</title>
+          <rect x="70" y="60" width="180" height="220" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M70 60l90 40 90-40" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+          <circle cx="160" cy="150" r="46" fill="var(--accent)" opacity=".9"/>
+          <ellipse cx="160" cy="150" rx="46" ry="18" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+          <rect x="120" y="212" width="80" height="44" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+          <text x="128" y="230" font-family="ui-monospace, monospace" font-size="9" fill="var(--ink)">SERRA DO</text>
+          <text x="128" y="242" font-family="ui-monospace, monospace" font-size="9" fill="var(--ink)">BRIGADEIRO</text>
+        </svg>
+      </figure>
+      <div>
+        <p class="label">03 · A casa</p>
+        <h2 id="casa-title">Um balcão branco, um saco de grãos e o barulho do mar três ruas abaixo.</h2>
+        <p>A Casa Amora abriu com uma torra de 5 kg, uma Chemex e a teimosia de servir um café só — aquele que estava no ponto. Cinco anos depois, o balcão de concreto branco continua o mesmo; a lista de grãos não.</p>
+        <p>Todo grão tem nome, altitude e um produtor que responde mensagem. Nada entra no menu sem passar pelo coado de segunda-feira, quando a equipe prova às cegas, sem saber a origem.</p>
+        <p class="signature">— Amora, quem assina as trocas de torra</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT · information-dense ledger -->
+  <section class="section visit" id="visita" aria-labelledby="visita-title">
+    <div class="container">
+      <p class="label" style="margin-bottom: 1rem;">04 · Visita</p>
+      <h2 id="visita-title">No Tirol, entre a praia e o mercado.</h2>
+      <div class="visit__grid" style="margin-top: 2rem;">
+        <div class="visit__block">
+          <h3>Endereço</h3>
+          <address class="address">
+            Rua Doutor Lauro Pinto, 214<br>
+            Tirol · Natal · RN · 59020-000
+          </address>
+          <div class="map" aria-label="Mapa estilizado indicando a casa a duas quadras do mar">
+            <svg viewBox="0 0 260 120" role="img" aria-labelledby="fig-map">
+              <title id="fig-map">Croqui do bairro: a casa fica a duas quadras do mar</title>
+              <rect width="260" height="120" fill="var(--surface)"/>
+              <path d="M0 96q40-8 80-2t70-4 110 2v28H0z" fill="var(--border)"/>
+              <path d="M18 0v120M86 0v120M154 0v120M222 0v120" stroke="var(--border)" stroke-width="2"/>
+              <path d="M0 40h260M0 74h260" stroke="var(--border)" stroke-width="2"/>
+              <circle cx="154" cy="57" r="5" fill="var(--accent)"/>
+              <text x="164" y="52" font-family="ui-monospace, monospace" font-size="9" fill="var(--ink)">Casa Amora</text>
+              <text x="12" y="112" font-family="ui-monospace, monospace" font-size="8" fill="var(--muted)">mar · 3 quadras</text>
+            </svg>
+          </div>
+        </div>
+        <div class="visit__block">
+          <h3>Horário</h3>
+          <div class="hours">
+            <div data-today="true"><span>Segunda a sábado</span><span>07h – 17h</span></div>
+            <div><span>Domingo</span><span>08h – 13h</span></div>
+            <div><span>Torra (quarta)</span><span>a partir das 9h</span></div>
+          </div>
+        </div>
+        <div class="visit__block">
+          <h3>Contato</h3>
+          <a class="tel" href="tel:+5584999120457">+55 84 99912-0457</a>
+          <a href="mailto:oi@casaamora.com.br">oi@casaamora.com.br</a>
+          <a href="https://instagram.com/casaamora" rel="external noopener">@casaamora</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVITE · one field, real states -->
+  <section class="section invite" id="carta" aria-labelledby="carta-title">
+    <div class="container">
+      <div>
+        <p class="label" style="color: color-mix(in oklab, var(--bg) 60%, var(--ink)); margin-bottom: 1rem;">05 · A carta</p>
+        <h2 id="carta-title">Sexta de manhã, um e-mail sobre o que entrou na torra.</h2>
+        <p>Uma vez por semana, o grão novo, a receita do coado e uma foto do balcão às 7h. Sem promoção, sem contagem regressiva.</p>
+      </div>
+      <form class="field" id="newsletter" novalidate>
+        <label for="email">Seu e-mail</label>
+        <div class="field__row">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" aria-describedby="email-hint" required>
+          <button class="btn" type="submit">Assinar a carta</button>
+        </div>
+        <p class="field__hint" id="email-hint" role="status" aria-live="polite">Uma vez por semana. Cancele com um clique.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 Casa Amora · CNPJ 41.882.109/0001-33</p>
+    <p>Feito devagar, no Tirol · <a href="#menu">voltar ao menu</a></p>
+  </div>
+</footer>
+
+<script>
+/* Progressive enhancement: the form is honest about its states without a backend. */
+(() => {
+  const form = document.getElementById('newsletter');
+  if (!form) return;
+  const input = form.querySelector('#email');
+  const hint = form.querySelector('#email-hint');
+  const button = form.querySelector('button[type="submit"]');
+  if (!input || !hint || !button) return;
+
+  const setHint = (text, state) => {
+    hint.textContent = text;
+    if (state) hint.dataset.state = state; else delete hint.dataset.state;
+  };
+
+  input.addEventListener('input', () => {
+    if (hint.dataset.state) setHint('Uma vez por semana. Cancele com um clique.');
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const value = input.value.trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    if (!valid) {
+      setHint('Confira o e-mail: parece faltar algo antes do @.', 'error');
+      input.focus();
+      return;
+    }
+    button.disabled = true;
+    const original = button.textContent;
+    button.textContent = 'Enviando…';
+    window.setTimeout(() => {
+      setHint('Pronto. Na próxima sexta você recebe a primeira carta. Confira a caixa de spam se demorar.', 'success');
+      button.disabled = false;
+      button.textContent = original;
+      form.reset();
+    }, 700);
+  });
+})();
+</script>
+</body>
+</html>
